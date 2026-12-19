@@ -1,0 +1,25 @@
+{%- comment -%}
+  Preload the hero (LCP) image, only where it is actually used.
+
+  Render inside <head> from the template/section that shows the hero,
+  not from theme.liquid for every page:
+    {% render 'preload-hero', image: section.settings.image %}
+
+  Preloading an image that is not the largest element on the page
+  wastes bandwidth and can make the real LCP slower.
+{%- endcomment -%}
+
+{%- if image -%}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ image | image_url: width: 1500 }}"
+    imagesrcset="
+      {{ image | image_url: width: 750 }} 750w,
+      {{ image | image_url: width: 1100 }} 1100w,
+      {{ image | image_url: width: 1500 }} 1500w
+    "
+    imagesizes="100vw"
+    fetchpriority="high"
+  >
+{%- endif -%}
